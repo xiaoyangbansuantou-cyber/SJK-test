@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工信息管理系统</title>
+</head>
+
+<body>
+    <h1>员工信息管理系统</h1>
+    <div>
+        <p>本系统用于登记和管理员工的基本信息</p>
+        <!-- 记得调整跳转方式，创建新窗口？还是当前窗口直接跳转 -->
+        <a href="https://space.bilibili.com/72231698?spm_id_from=333.1007.0.0" target="_blank">访问bilibli个人主页</a>
+        <h2>系统功能</h2>
+        <ul>
+            <li>新增员工</li>
+            <li>查看员工信息</li>
+            <li>统计员工人数</li>
+        </ul>
+    </div>
+
+    <div>
+        <form>
+            <h2>新增员工</h2>
+            <label for="StaNumber">员工编号：</label>
+            <input type="text" name="StaNumber" id="StaNumber" placeholder="请输入员工编号" class="Information" required>
+
+            <br>
+            <label for="StaName">姓名：</label>
+            <input type="text" name="StaName" id="StaName" placeholder="请输入姓名" required>
+
+            <br>
+            <!-- 年龄需要设定min和max值。 -->
+            <label for="StaAge">年龄：</label>
+            <input type="number" name="StaAge" id="StaAge" placeholder="请输入年龄" class="Information" min="18" max="65" required>
+
+            <br>
+            <!-- 那么 label 是否可以不写 for？可以.不写 for，也可以直接使用 span。
+             但是三个性别选项的文字，推荐分别使用 label 关联。方便阅读以及书写规范 -->
+            <span>性别:</span><br>
+            <!-- 就像这样 -->
+            <input type="radio" name="Gender" id="male" value="male" required>
+            <label for="male">男性</label>
+            <!-- 就像这样 -->
+            <input type="radio" name="Gender" id="female" value="female" required>
+            <label for="female">女性</label>
+            <!-- 就像这样 -->
+            <input type="radio" name="Gender" id="Unknown" value="Unknown" required>
+            <label for="Unknown">不知道</label>
+            <!-- 区别是什么？区别就是一个只能点圈圈，一个点击文字也可以。 -->
+            <!-- 另外，同一组 radio 中，只需要给其中一个设置 required，就可以要求整组至少选择一项，也就是把它设置成必选项，
+             但本身本来就是单选项，其他的设不设置都无所谓，只需要给个必选项的设定即可。但全部设置也可以、只是比较麻烦。 -->
+
+            <br>
+            <label for="StaArea">所属部门：</label>
+            <select name="Area" id="StaArea">
+                <option value="开发部">开发部</option>
+                <option value="销售部">销售部</option>
+                <option value="人事部">人事部</option>
+            </select>
+
+            <br>
+            <label for="StaType">雇用类型：</label>
+            <select name="Type" id="StaType">
+                <option value="正社员">正社员</option>
+                <option value="契约社员">契约社员</option>
+                <option value="兼职">兼职</option>
+            </select>
+
+            <br>
+            <span>掌握技能：</span>
+            <!--不可以擅自加required！正确做法是不添加！否则会导致必须同时掌握三种语言，从而无法正常提交表单。。。-->
+            <input type="checkbox" name="Skill" id="Java" value="Java">
+            <label for="Java">Java</label>
+            <!-- 与上面的性别一样的做法，很推荐。 -->
+            <input type="checkbox" name="Skill" id="Python" value="Python">
+            <label for="Python">Python</label>
+            <input type="checkbox" name="Skill" id="SQL" value="SQL">
+            <label for="SQL">SQL</label>
+
+            <br>
+            <label for="Date">入职日期：</label>
+            <input type="date" name="Date" id="Date">
+
+            <br>
+            <label for="Bz">备注：</label><br>
+            <!-- 备注专用，不要忘喔 -->
+            <textarea name="Bz" id="Bz" rows="4" cols="30" placeholder="请输入备注信息"></textarea>
+
+            <br>
+            <button>登记员工</button>
+            <input type="reset" value="清空表单">
+
+        </form>
+
+        <div>
+            <br><br>
+            <h2>员工信息列表</h2>
+            <table border="1">
+                <tr>
+                    <th>编号</th>
+                    <th>姓名</th>
+                    <th>年龄</th>
+                    <th>部门</th>
+                    <th>雇用类型</th>
+                </tr>
+
+                <tr>
+                    <td>001</td>
+                    <td>田中</td>
+                    <td>25</td>
+                    <td>开发部</td>
+                    <td>正社员</td>
+                </tr>
+
+                <tr>
+                    <td>002</td>
+                    <td>佐藤</td>
+                    <td>28</td>
+                    <td>销售部</td>
+                    <td>正社员</td>
+                </tr>
+
+                <tr>
+                    <td>003</td>
+                    <td>铃木</td>
+                    <td>22</td>
+                    <td>人事部</td>
+                    <td>兼职</td>
+                </tr>
+            </table>
+
+            <p>员工总人数:<span id="StaffTotal">3</span>人</p>
+            <p>正社员人数:<span id="fullTime">2</span>人</p>
+        </div>
+
+        <div>
+            <h2>使用步骤</h2>
+            <ol>
+                <li>填写员工信息</li>
+                <li>确认输入内容</li>
+                <li>点击登记员工</li>
+            </ol>
+        </div>
+    </div>
+
+</body>
+
+</html>

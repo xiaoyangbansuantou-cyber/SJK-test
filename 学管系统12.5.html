@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生成绩管理系统</title>
+</head>
+
+<body>
+    <h1>学生成绩管理系统</h1>
+    <div>
+        <div>
+            <form>
+                <h2>新增学生</h2>
+                <label for="StuNumber">学号</label>
+                <input type="text" name="StuNumber" id="StuNumber" placeholder="请输入学号" required>
+
+                <br><br>
+                <label for="StuName">姓名</label>
+                <input type="text" name="StuName" id="StuName" placeholder="请输入姓名" required>
+
+                <br><br>
+                <label>性别</label>
+                <input type="radio" name="gender" value="male">男
+                <input type="radio" name="gender" value="female">女
+
+                <br><br>
+                <label for="Class">班级</label>
+                <select name="Class" id="Class">
+                    <option value="一班">一班</option>
+                    <option value="二班">二班</option>
+                    <option value="三班">三班</option>
+                </select>
+
+                <br><br>
+                <label for="JavaScore">Java成绩</label>
+                <input type="number" min="0" max="100" id="JavaScore" name="JavaScore" class="Score" placeholder="0~100" required>
+
+                <br><br>
+                <label for="SQLScore">SQL成绩</label>
+                <input type="number" min="0" max="100" id="SQLScore" name="SQLScore" class="Score" placeholder="0~100" required>
+
+                <br><br>
+                <input type="submit" value="添加学生">
+                <input type="reset" value="清空">
+
+            </form>
+            <br><br>
+
+        </div>
+        <table border="1">
+            <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>Java</th>
+                <th>SQL</th>
+                <th>状态</th>
+            </tr>
+
+            <tr>
+                <td>001</td>
+                <td>小明</td>
+                <td>90</td>
+                <td>85</td>
+                <td>合格</td>
+            </tr>
+
+            <tr>
+                <td>002</td>
+                <td>小红</td>
+                <td>75</td>
+                <td>80</td>
+                <td>合格</td>
+            </tr>
+
+            <tr>
+                <td>003</td>
+                <td>小刚</td>
+                <td>45</td>
+                <td>55</td>
+                <td>不合格</td>
+            </tr>
+
+        </table>
+
+        <p>学生总人数:<span>3</span>人</p>
+        <p>合格人数:<span>2</span>人</p>
+
+    </div>
+
+</body>
+
+</html>
