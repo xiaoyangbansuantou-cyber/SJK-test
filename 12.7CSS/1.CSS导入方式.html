@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS导入方式</title>
     <link rel="stylesheet" href="test-1.css">
-</head>
-
-<style>
+    <style>
         p {
             color: blue;
             font-size: 30px;
@@ -15,16 +13,17 @@
 
         h2{
             color: green;
-            font: size 25px;
+            font-size: 25px;
         }
     </style>
+</head>
 <body>
     <p>这是一个CSS测试</p>
     <h1 style="color: red;">一级标题测试，但是是内联样式，直接在这里修改颜色。</h1>
-    <!-- 经过测试得知内联样式并不会修改原有的数值，只是暂时修改。 -->
+    <!-- 内联样式直接作用于当前元素，通常优先于普通的样式表声明，但不会修改样式表本身。 -->
     <p>这是一个CSS测试</p>
     <h2>这是一个二级标题，采用的内部样式，和内联样式不太一样，优先级也是。</h2>
 
-    <h3>这是一个三级标题，采用外部样式，即调用外部函数。</h3>
+    <h3>这是一个三级标题，采用外部样式，即通过 link 引入外部 CSS 文件。</h3>
 </body>
 </html>
