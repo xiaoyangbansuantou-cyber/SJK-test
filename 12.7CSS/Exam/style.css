@@ -1,0 +1,22 @@
+#time{
+    color: green;
+    font-size: 40px;
+}
+
+* {
+    font-family: songti;
+    background: white;
+}
+
+.cl{
+    color: blue;
+}
+
+.name{
+    color: green;
+}
+
+#add{
+    color: white;
+    background-color: blue;
+}
