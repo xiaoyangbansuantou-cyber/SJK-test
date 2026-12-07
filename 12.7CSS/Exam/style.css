@@ -16,7 +16,7 @@
     color: green;
 }
 
-#add{
+.add:hover{
     color: white;
     background-color: blue;
 }
