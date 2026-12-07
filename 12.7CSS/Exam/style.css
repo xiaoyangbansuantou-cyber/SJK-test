@@ -1,9 +1,9 @@
-#time{
+#System{
     color: green;
     font-size: 40px;
 }
 
-* {
+body {
     font-family: songti;
     background: white;
 }
@@ -16,7 +16,21 @@
     color: green;
 }
 
+.add{
+    color: black;
+    background-color: blue;
+}
+
 .add:hover{
     color: white;
     background-color: blue;
+}
+
+.Information{
+   background-color: rgb(0, 225, 255);
+}
+
+.c2{
+    font-weight: bolder;
+    color: blue;
 }
