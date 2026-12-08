@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工工资计算器</title>
+
+    <style>
+        h1 {
+            color: red;
+        }
+
+        .hover {
+            color: black;
+            background-color: blue;
+        }
+
+        #hover:hover {
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="set">员工工资计算器</h1>
+    <form>
+        <label for="namae">员工姓名</label>
+        <br>
+        <input type="text" id="namae" class="namae" placeholder="请输入员工姓名" required>
+        <br>
+        <label for="work.time">工作时长（小时）</label>
+        <br>
+        <input type="text" id="work.time" class="work.time" placeholder="请输入工作时长" required>
+        <br>
+        <label for="jikyuu">时薪（日元）</label>
+        <br>
+        <input type="text" id="jikyuu" class="jikyuu" placeholder="请输入时薪" required>
+        <br><br>
+        <!-- 提交按钮 -->
+        <button type="button" class="hover" id="hover">计算工资</button>
+        <input type="reset" value="清空数据">
+
+        <!-- 用户点击后显示值要动态变化 -->
+        <p>员工姓名：<span id="name">未计算</span><p>
+        <p>应发工资：<span id="salay">0円</span><p>
+    </form>
+
+    <script>
+        /* 用户输入的名字 */
+        let name1 = document.getElementById("namae");
+        /* 点击提交后动态变化 */
+        const name2 = document.getElementById("name");
+        /* 劳动时长，后续需要用在计算月薪上 */
+        let time1 = document.getElementById("work.time");
+        /* 用户输入的时薪 */
+        let salay1 = document.getElementById("jikyuu");
+         /* 点击提交后动态变化 */
+        const salay2 = document.getElementById("salay");
+        
+
+        let click = document.getElementById("hover");
+
+        click.onclick = function(){
+            name2.innerText = name1.value;
+        }
+
+    </script>
+
+
+</body>
+
+</html>
