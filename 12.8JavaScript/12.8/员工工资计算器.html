@@ -40,11 +40,12 @@
         <br><br>
         <!-- 提交按钮 -->
         <button type="button" class="hover" id="hover">计算工资</button>
-        <input type="reset" value="清空数据">
+        <!-- 清空按钮 -->
+        <input type="reset" id="reset" value="清空数据">
 
         <!-- 用户点击后显示值要动态变化 -->
-        <p>员工姓名：<span id="name">未计算</span><p>
-        <p>应发工资：<span id="salay">0円</span><p>
+        <p>员工姓名：<span id="name">未计算</span></p>
+        <p>应发工资：<span id="salay">0円</span></p>
     </form>
 
     <script>
@@ -52,18 +53,42 @@
         let name1 = document.getElementById("namae");
         /* 点击提交后动态变化 */
         const name2 = document.getElementById("name");
+
         /* 劳动时长，后续需要用在计算月薪上 */
         let time1 = document.getElementById("work.time");
+
         /* 用户输入的时薪 */
         let salay1 = document.getElementById("jikyuu");
-         /* 点击提交后动态变化 */
+        /* 点击提交后动态变化 */
         const salay2 = document.getElementById("salay");
-        
-
+        /* 获取清空按钮 */
+        let reset = document.getElementById("reset");
+        /* 获取提交按钮 */
         let click = document.getElementById("hover");
 
-        click.onclick = function(){
-            name2.innerText = name1.value;
+        /* 把获取到的按钮添加上修改文本功能 从而做到动态更改这个值 */
+        click.onclick = function () {
+
+            /* 员工姓名 */
+            if (name1.value !== "") {
+                name2.innerText = name1.value;
+            }
+            /* 应发工资 */
+            if (salay1.value !== "" && time1.value !== "") {
+                /* 创建一个中间变量接受总量 */
+                let salay11 = salay1.value;
+                let time11 = time1.value;
+
+                const total = salay11 * time11;
+
+                salay2.innerText = total + "円";
+            }
+
+        }
+        /* 同上 这里是清空数据 */
+        reset.onclick = function () {
+            name2.innerText = "未计算";
+            salay2.innerText = "0円";
         }
 
     </script>
